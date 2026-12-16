@@ -40,6 +40,18 @@ Open **Settings** in the app and fill in:
 Without a key everything still works: papers use the plain-text parser, and the AI
 actions stop with a clear "No API key is set" message. The sample data covers the rest.
 
+### g4f.dev and other free or high-quota endpoints
+
+Viva only needs an OpenAI-compatible `/chat/completions` and `/models`. A
+[g4f.dev](https://g4f.dev) endpoint works as the API base URL:
+
+- Hosted gateway: `https://g4f.space/v1` (needs a key from https://g4f.dev/api_key.html).
+- Provider route, no key: `https://g4f.space/api/groq` (also `/api/gemini`, `/api/nvidia`,
+  `/api/pollinations`). The app expects an API key to be set, so enter any placeholder
+  text such as `none`.
+
+Put the model names that the route serves in **Candidates**, then press **Test connection**.
+
 ## How a paper moves through the board
 
 1. **Exams → New exam.** Paste the paper text, choose the subject, year, term, category
@@ -75,7 +87,8 @@ actions stop with a clear "No API key is set" message. The sample data covers th
 ## Where the data lives
 
 - Local / Node: `data/viva.db` (SQLite file, better-sqlite3). Set `VIVA_DB_PATH` to use
-  another file. `npm run db:reset` deletes the file; the next request re-seeds it.
+  another file (see `.env.example`). `npm run db:reset` deletes the file; the next request
+  re-seeds it.
 - Cloudflare: set `VIVA_DB_DRIVER=d1` and bind a D1 database named `DB`. The schema is
   created on first use, through `@opennextjs/cloudflare` (`getCloudflareContext`).
 - Settings: the `settings` table in the same database. The API key is stored there, so
@@ -91,8 +104,7 @@ npm run typecheck
 ## Project layout
 
 - `src/lib/` — pure logic and data: `parser.ts`, `grading.ts`, `moderation.ts`,
-  `narrative.ts`, `pdf.ts`, `analytics.ts`, `seed.ts`, `store.ts`, `db.ts`, `schema.ts`,
-  `ai.ts`.
+  `narrative.ts`, `analytics.ts`, `seed.ts`, `store.ts`, `db.ts`, `schema.ts`, `ai.ts`.
 - `src/app/api/` — REST routes (`parse`, `exams`, `sittings`, `attempts/…/run` streaming,
   `marks`, `moderation`, `reports/transcript`, `reports/transcript/:id/pdf`, `grades`,
   `subjects`, `settings`).
