@@ -56,8 +56,9 @@ actions stop with a clear "No API key is set" message. The sample data covers th
    (the old mark is kept as `original_score`, the mark is flagged `moderated`).
    **Reject** leaves the mark alone. Every decision is kept in the audit trail.
 5. **Grades.** Publish final grades per subject and year. See the rules below.
-6. **Reports.** Generate a transcript (printable, shareable link), a class report
-   (average, ranking, distribution) and the leaderboard (marks, response time, tokens).
+6. **Reports.** Generate a transcript (A4 PDF download, printable page, shareable
+   link), a class report (average, ranking, distribution) and the leaderboard (marks,
+   response time, tokens).
 
 ## Year mark and final grade rules
 
@@ -90,9 +91,11 @@ npm run typecheck
 ## Project layout
 
 - `src/lib/` — pure logic and data: `parser.ts`, `grading.ts`, `moderation.ts`,
-  `narrative.ts`, `analytics.ts`, `seed.ts`, `store.ts`, `db.ts`, `schema.ts`, `ai.ts`.
+  `narrative.ts`, `pdf.ts`, `analytics.ts`, `seed.ts`, `store.ts`, `db.ts`, `schema.ts`,
+  `ai.ts`.
 - `src/app/api/` — REST routes (`parse`, `exams`, `sittings`, `attempts/…/run` streaming,
-  `marks`, `moderation`, `reports/transcript`, `grades`, `subjects`, `settings`).
+  `marks`, `moderation`, `reports/transcript`, `reports/transcript/:id/pdf`, `grades`,
+  `subjects`, `settings`).
 - `src/app/` — pages: dashboard, exams, sitting runner, marking, moderation, grades,
   reports, transcript, settings.
 - `src/components/` — UI pieces (mobile-first, dark and light theme).
