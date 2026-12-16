@@ -89,7 +89,7 @@ export default async function MarkingIndexPage() {
       {empty.length > 0 && (
         <div className="mt-7">
           <h2 className="label mb-2.5">Waiting for a sitting</h2>
-          <div className="grid gap-3.5 sm:grid-cols-2">
+          <div className="grid gap-2.5 sm:grid-cols-2">
             {empty.map((it) => (
               <Link key={it.exam.id} href={`/exams/${it.exam.id}`} className="card-flat flex items-center justify-between gap-3 p-3.5 no-underline hover:border-[var(--accent)]">
                 <span className="min-w-0">
